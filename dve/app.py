@@ -22,7 +22,6 @@ import dve.data
 import dve.layout
 
 import dash
-import dash_bootstrap_components as dbc
 from .download_utils import download_base_url
 
 import flask
@@ -42,10 +41,11 @@ def make_dash_app(config):
     warnings.filterwarnings("ignore")
 
     # Initialize Dash app
-    external_stylesheets = [dbc.themes.BOOTSTRAP]
+    # No external stylesheets or scripts: Bootstrap CSS and the Plotly French
+    # locale are vendored in dve/assets/ so all resources come from our own
+    # host (Content-Security-Policy). See dve/assets/VENDORED.md.
     app = dash.Dash(
         __name__,
-        external_stylesheets=external_stylesheets,
         **config["values"]["dash"],
     )
     app.title = "Pacific Climate Impacts Consortium Design Value Explorer"
