@@ -1,2 +1,6 @@
-external_scripts:
-  - https://cdn.plot.ly/plotly-locale-fr-latest.js
+# Keyword arguments passed to dash.Dash().
+# Serve Dash/component JS and CSS from this server, not from a CDN (required by
+# our Content-Security-Policy). True is Dash's default; stated here explicitly.
+# Third-party assets (Bootstrap CSS, Plotly French locale) are vendored in
+# dve/assets/ and served automatically by Dash; see dve/assets/VENDORED.md.
+serve_locally: true
